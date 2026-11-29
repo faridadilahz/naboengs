@@ -143,8 +143,8 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
     );
   }
 
-  // Hitung Estimasi Selesai
-  String get estimasiSelesai {
+  // Hitung Perkiraan Selesai
+  String get perkiraanSelesai {
     int sisaUang = widget.item.target - widget.item.terkumpul;
     if (sisaUang <= 0) return "Tercapai!";
     if (widget.item.perHari <= 0) return "-";
@@ -474,7 +474,7 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
                       "${widget.item.tanggalDibuat.day} ${["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"][widget.item.tanggalDibuat.month - 1]} ${widget.item.tanggalDibuat.year}",
                       style: const TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -491,10 +491,10 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
                       ),
                     ),
                     Text(
-                      estimasiSelesai,
+                      perkiraanSelesai,
                       style: const TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.textSecondary,
                       ),
                     ),
