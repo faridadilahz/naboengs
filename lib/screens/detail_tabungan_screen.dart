@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/tabungan_model.dart';
 import '../utils/format_rupiah.dart';
 import '../widgets/edit_nominal_dialog.dart';
-import '../widgets/tambah_nominal_dialog.dart';
+import '../widgets/add_nominal_dialog.dart';
 import 'edit_tabungan_screen.dart';
 import '../widgets/nominal_details.dart';
 import '../widgets/celebration_dialog.dart';
