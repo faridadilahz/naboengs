@@ -20,7 +20,7 @@ class NotificationService {
     _setLocalTimezone();
 
     const AndroidInitializationSettings initializationSettingsAndroid =
-        AndroidInitializationSettings('@drawable/naboengslogo');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings(
@@ -105,7 +105,7 @@ class NotificationService {
           channelDescription: 'Notifikasi aktivitas tabungan naboengs',
           importance: Importance.max,
           priority: Priority.high,
-          icon: '@drawable/naboengslogo',
+          icon: '@mipmap/ic_launcher',
           color: const Color(0xFF2EA98F),
           styleInformation: BigTextStyleInformation(bodyText),
         );
@@ -146,7 +146,7 @@ class NotificationService {
     await flutterLocalNotificationsPlugin.cancel(id: 102);
     await flutterLocalNotificationsPlugin.cancel(id: 103);
 
-    // Jadwalkan ulang mulai BESOK (hapus 3 baris di bawah jika ingin hilang permanen selamanya)
+    // Jadwalkan ulang mulai BESOK
     if (await Permission.notification.isGranted) {
       await scheduleDailyReminders(rawName, mulaiBesok: true);
     }
@@ -244,7 +244,7 @@ class NotificationService {
           channelDescription: 'Pengingat menabung jam 1 siang dan 7 malam',
           importance: Importance.max,
           priority: Priority.high,
-          icon: '@drawable/naboengslogo',
+          icon: '@mipmap/ic_launcher',
           color: const Color(0xFF2EA98F),
           styleInformation: BigTextStyleInformation(body),
         );

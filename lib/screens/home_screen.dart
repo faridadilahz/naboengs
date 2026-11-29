@@ -225,7 +225,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!await Permission.notification.isGranted) {
       if (totalDibuat % 3 == 0) {
         // Beri jeda 400ms agar transisi kembali ke HomeScreen selesai dulu
-        await Future.delayed(const Duration(milliseconds: 400));
+        await Future.delayed(const Duration(milliseconds: 800));
         if (!mounted) return;
 
         final status = await NotificationService().requestPermissionAndSchedule(
@@ -240,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     // 2. Munculkan notifikasi KHUSUS tabungan pertama kali user (jika izin aktif)
-    if (totalDibuat == 1 && await Permission.notification.isGranted) {
+    if (await Permission.notification.isGranted) {
       await NotificationService().showFirstTabunganNotification(
         namaUser: namaPengguna,
         namaTabungan: namaTabungan,
