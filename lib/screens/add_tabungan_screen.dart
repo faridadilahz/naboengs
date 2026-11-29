@@ -343,16 +343,16 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
                       }
 
                       DateTime sekarang = DateTime.now();
-                      DateTime tanggalEstimasi = sekarang.add(
+                      DateTime tanggalperkiraan = sekarang.add(
                         Duration(days: jumlahHari),
                       );
 
                       try {
-                        tanggalEstimasi = sekarang.add(
+                        tanggalperkiraan = sekarang.add(
                           Duration(days: jumlahHari),
                         );
                       } catch (e) {
-                        tanggalEstimasi = sekarang.add(
+                        tanggalperkiraan = sekarang.add(
                           const Duration(days: 36500),
                         );
                       }
@@ -364,7 +364,7 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
                         tipe: selectedType,
                         terkumpul: 0,
                         tanggalDibuat: sekarang,
-                        estimasiSelesai: tanggalEstimasi,
+                        perkiraanSelesai: tanggalperkiraan,
                         imagePath: imageBase64,
                       );
 

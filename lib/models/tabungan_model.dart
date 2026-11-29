@@ -8,7 +8,7 @@ class Tabungan {
   int terkumpul;
   List<Map<String, dynamic>> riwayat;
   final DateTime tanggalDibuat;
-  DateTime estimasiSelesai;
+  DateTime perkiraanSelesai;
   DateTime updatedAt;
 
   Tabungan({
@@ -17,7 +17,7 @@ class Tabungan {
     required this.perHari,
     required this.tipe,
     required this.tanggalDibuat,
-    required this.estimasiSelesai,
+    required this.perkiraanSelesai,
     this.imagePath,
     this.isDone = false,
     this.terkumpul = 0,
@@ -38,7 +38,7 @@ class Tabungan {
       terkumpul: json['terkumpul'] ?? 0,
       riwayat: List<Map<String, dynamic>>.from(json['riwayat'] ?? []),
       tanggalDibuat: dibuat,
-      estimasiSelesai: DateTime.parse(json['estimasiSelesai']),
+      perkiraanSelesai: DateTime.parse(json['perkiraanSelesai']),
       updatedAt: json['updatedAt'] != null
           ? DateTime.parse(json['updatedAt'])
           : dibuat,
@@ -56,7 +56,7 @@ class Tabungan {
       'terkumpul': terkumpul,
       'riwayat': riwayat,
       'tanggalDibuat': tanggalDibuat.toIso8601String(),
-      'estimasiSelesai': estimasiSelesai.toIso8601String(),
+      'perkiraanSelesai': perkiraanSelesai.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };
   }

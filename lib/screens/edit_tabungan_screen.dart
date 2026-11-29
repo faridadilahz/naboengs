@@ -361,7 +361,7 @@ class _EditTabunganScreenState extends State<EditTabunganScreen> {
                         ),
                         tipe: selectedType,
                         tanggalDibuat: widget.item.tanggalDibuat,
-                        estimasiSelesai: widget.item.estimasiSelesai,
+                        perkiraanSelesai: widget.item.perkiraanSelesai,
                         imagePath: imageBase64,
                         terkumpul: widget.item.terkumpul,
                         riwayat: widget.item.riwayat,
