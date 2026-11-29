@@ -284,7 +284,7 @@ class _EditTabunganScreenState extends State<EditTabunganScreen> {
                 },
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "Target wajib diisi!";
+                    return "Target tabungan wajib diisi!";
                   }
                   return null;
                 },
@@ -336,7 +336,7 @@ class _EditTabunganScreenState extends State<EditTabunganScreen> {
                 },
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "Nominal wajib diisi!";
+                    return "Rencana tabungan wajib diisi!";
                   }
                   return null;
                 },
