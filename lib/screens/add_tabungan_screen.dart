@@ -271,7 +271,7 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
 
               /// NOMINAL PERHARI
               const Text(
-                "Nominal tabungan",
+                "Rencana tabungan",
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 16,
@@ -299,7 +299,13 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
                   LengthLimitingTextInputFormatter(12),
                   RupiahFormatter(),
                 ],
-                decoration: inputDecoration("Masukkan nominal tabungan disini"),
+                decoration: inputDecoration(
+                  selectedType == "Harian"
+                      ? "Masukkan perkiraan nabung per hari"
+                      : selectedType == "Mingguan"
+                      ? "Masukkan perkiraan nabung per minggu"
+                      : "Masukkan perkiraan nabung per bulan",
+                ),
                 contextMenuBuilder: (context, editableTextState) {
                   return AdaptiveTextSelectionToolbar.buttonItems(
                     anchors: editableTextState.contextMenuAnchors,
@@ -396,10 +402,10 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(
-      color: AppColors.textMuted,
-      fontWeight: FontWeight.w400,
-      fontSize: 15,
-    ),
+        color: AppColors.textMuted,
+        fontWeight: FontWeight.w400,
+        fontSize: 15,
+      ),
       errorStyle: const TextStyle(fontSize: 12, color: AppColors.danger),
       filled: true,
       fillColor: AppColors.surfaceInput,

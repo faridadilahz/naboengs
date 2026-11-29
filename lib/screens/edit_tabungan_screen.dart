@@ -294,7 +294,7 @@ class _EditTabunganScreenState extends State<EditTabunganScreen> {
 
               /// NOMINAL PERHARI
               const Text(
-                "Nominal tabungan",
+                "Rencana tabungan",
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 16,
@@ -321,7 +321,13 @@ class _EditTabunganScreenState extends State<EditTabunganScreen> {
                   FilteringTextInputFormatter.digitsOnly,
                   RupiahFormatter(),
                 ],
-                decoration: inputDecoration("Masukkan nominal tabungan disini"),
+                decoration: inputDecoration(
+                  selectedType == "Harian"
+                      ? "Masukkan perkiraan nabung per hari"
+                      : selectedType == "Mingguan"
+                      ? "Masukkan perkiraan nabung per minggu"
+                      : "Masukkan perkiraan nabung per bulan",
+                ),
                 contextMenuBuilder: (context, editableTextState) {
                   return AdaptiveTextSelectionToolbar.buttonItems(
                     anchors: editableTextState.contextMenuAnchors,
