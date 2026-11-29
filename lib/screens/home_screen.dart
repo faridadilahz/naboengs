@@ -4,7 +4,7 @@ import '../models/savings_model.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ionicons/ionicons.dart';
-import '../widgets/tabungan_list_view.dart';
+import '../widgets/savings_list_view.dart';
 import '../widgets/tab_bar.dart';
 import '../widgets/name_input_dialog.dart';
 import '../utils/app_colors.dart';
