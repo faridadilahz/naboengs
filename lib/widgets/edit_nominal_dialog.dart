@@ -97,7 +97,7 @@ class _EditRiwayatDialogState extends State<EditRiwayatDialog> {
           children: [
             const Center(
               child: Text(
-                "Edit Riwayat Tabungan",
+                "Edit Nominal Tabungan",
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
