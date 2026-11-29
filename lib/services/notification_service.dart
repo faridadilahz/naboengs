@@ -20,7 +20,7 @@ class NotificationService {
     _setLocalTimezone();
 
     const AndroidInitializationSettings initializationSettingsAndroid =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('@drawable/naboengslogo');
 
     const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings(

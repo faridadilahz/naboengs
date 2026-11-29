@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:ionicons/ionicons.dart';
+import 'package:naboengs/services/notification_service.dart';
 import 'package:naboengs/utils/app_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/savings_model.dart';
@@ -225,7 +226,14 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
         widget.item.terkumpul = totalMurni < 0 ? 0 : totalMurni;
       });
 
-      _saveToPrefs();
+      await _saveToPrefs();
+
+      // Batalkan pengingat hari ini (13:00 & 19:00) jika user MENAMBAH saldo
+      if (nominalFinal > 0) {
+        final prefs = await SharedPreferences.getInstance();
+        final namaUser = prefs.getString('nama_pengguna') ?? '';
+        await NotificationService().onNominalTabunganDitambahkan(namaUser);
+      }
 
       bool statusSekarang = widget.item.terkumpul >= widget.item.target;
       if (!statusSebelumnya && statusSekarang) {
