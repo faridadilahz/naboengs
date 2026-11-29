@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../screens/add_tabungan_screen.dart';
-import '../models/tabungan_model.dart';
+import '../models/savings_model.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ionicons/ionicons.dart';

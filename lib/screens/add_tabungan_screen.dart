@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:permission_handler/permission_handler.dart';
-import '../models/tabungan_model.dart';
+import '../models/savings_model.dart';
 import '../utils/app_colors.dart';
 import '../utils/rupiah_formatter.dart';
 import '../widgets/selector.dart';

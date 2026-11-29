@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:naboengs/utils/app_colors.dart';
 import 'package:naboengs/widgets/plus_minus_selector.dart';
-import '../models/tabungan_model.dart';
+import '../models/savings_model.dart';
 import '../utils/format_rupiah.dart';
 import '../utils/rupiah_formatter.dart';
 

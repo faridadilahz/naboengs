@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:confetti/confetti.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:naboengs/utils/app_colors.dart';
-import '../models/tabungan_model.dart';
+import '../models/savings_model.dart';
 import '../utils/format_rupiah.dart';
 
 class SelebrasiTercapaiDialog extends StatefulWidget {

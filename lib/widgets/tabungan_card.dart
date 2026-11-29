@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:naboengs/utils/app_colors.dart';
-import '../models/tabungan_model.dart';
+import '../models/savings_model.dart';
 import '../utils/format_rupiah.dart';
 import '../widgets/tabungan_image.dart';
 

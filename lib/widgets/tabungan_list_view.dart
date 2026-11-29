@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/tabungan_model.dart';
+import '../models/savings_model.dart';
 import '../screens/detail_tabungan_screen.dart';
 import 'empty_state.dart';
 import 'tabungan_card.dart';

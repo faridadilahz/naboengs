@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:naboengs/utils/app_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/tabungan_model.dart';
+import '../models/savings_model.dart';
 import '../utils/format_rupiah.dart';
 import '../widgets/edit_nominal_dialog.dart';
 import '../widgets/add_nominal_dialog.dart';
