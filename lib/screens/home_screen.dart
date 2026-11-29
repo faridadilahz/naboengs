@@ -239,7 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     }
 
-    // 2. Munculkan notifikasi KHUSUS tabungan pertama kali user (jika izin aktif)
+    // 2. Munculkan notifikasi khusus tabungan pertama kali user (jika izin aktif)
     if (await Permission.notification.isGranted) {
       await NotificationService().showFirstTabunganNotification(
         namaUser: namaPengguna,
