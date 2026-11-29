@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ionicons/ionicons.dart';
 import '../widgets/tabungan_list_view.dart';
 import '../widgets/tab_bar.dart';
-import '../widgets/input_nama.dart';
+import '../widgets/name_input_dialog.dart';
 import '../utils/app_colors.dart';
 import 'dart:math';
 import '../services/notification_service.dart';

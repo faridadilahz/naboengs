@@ -60,7 +60,7 @@ lib/
 │   ├── celebration_dialog.dart         # Dialog selebrasi confetti saat target tercapai
 │   ├── edit_nominal_dialog.dart        # Dialog ubah nominal saldo tabungan
 │   ├── empty_state.dart                # Tampilan ilustrasi saat daftar tabungan kosong
-│   ├── input_nama.dart                 # Dialog input & edit nama pengguna
+│   ├── name_input_dialog.dart                 # Dialog input & edit nama pengguna
 │   ├── preview_nominal_dialog.dart     # Dialog pratinjau perubahan nominal
 │   ├── selector.dart                   # Komponen pemilih opsi umum
 │   ├── tab_bar.dart                    # Navigasi tab Dalam Proses & Tercapai
