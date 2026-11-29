@@ -105,7 +105,7 @@ class NotificationService {
           channelDescription: 'Notifikasi aktivitas tabungan naboengs',
           importance: Importance.max,
           priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
+          icon: '@drawable/naboengslogo',
           color: const Color(0xFF2EA98F),
           styleInformation: BigTextStyleInformation(bodyText),
         );
@@ -244,7 +244,7 @@ class NotificationService {
           channelDescription: 'Pengingat menabung jam 1 siang dan 7 malam',
           importance: Importance.max,
           priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
+          icon: '@drawable/naboengslogo',
           color: const Color(0xFF2EA98F),
           styleInformation: BigTextStyleInformation(body),
         );
