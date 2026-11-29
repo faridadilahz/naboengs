@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../screens/add_tabungan_screen.dart';
+import 'add_savings.dart';
 import '../models/savings_model.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
