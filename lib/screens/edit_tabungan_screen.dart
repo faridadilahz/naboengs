@@ -323,10 +323,10 @@ class _EditTabunganScreenState extends State<EditTabunganScreen> {
                 ],
                 decoration: inputDecoration(
                   selectedType == "Harian"
-                      ? "Masukkan perkiraan nabung per hari"
+                      ? "Masukkan perkiraan menabung per hari"
                       : selectedType == "Mingguan"
-                      ? "Masukkan perkiraan nabung per minggu"
-                      : "Masukkan perkiraan nabung per bulan",
+                      ? "Masukkan perkiraan menabung per minggu"
+                      : "Masukkan perkiraan menabung per bulan",
                 ),
                 contextMenuBuilder: (context, editableTextState) {
                   return AdaptiveTextSelectionToolbar.buttonItems(
