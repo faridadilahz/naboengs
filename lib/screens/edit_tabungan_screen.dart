@@ -9,7 +9,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../models/savings_model.dart';
 import '../utils/app_colors.dart';
 import '../utils/rupiah_formatter.dart';
-import '../widgets/selector.dart';
+import '../widgets/add_edit_tabungan_selector.dart';
 import '../widgets/savings_image.dart';
 
 class EditTabunganScreen extends StatefulWidget {
