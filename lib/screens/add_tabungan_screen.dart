@@ -10,7 +10,7 @@ import '../models/savings_model.dart';
 import '../utils/app_colors.dart';
 import '../utils/rupiah_formatter.dart';
 import '../widgets/selector.dart';
-import '../widgets/tabungan_image.dart';
+import '../widgets/savings_image.dart';
 
 class AddTabunganScreen extends StatefulWidget {
   const AddTabunganScreen({super.key});
