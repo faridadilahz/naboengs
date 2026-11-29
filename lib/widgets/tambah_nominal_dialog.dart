@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:naboengs/utils/app_colors.dart';
-import 'package:naboengs/widgets/tambah_kurang_selector.dart';
+import 'package:naboengs/widgets/plus_minus_selector.dart';
 import '../models/tabungan_model.dart';
 import '../utils/format_rupiah.dart';
 import '../utils/rupiah_formatter.dart';
