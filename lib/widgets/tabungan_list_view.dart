@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/savings_model.dart';
 import '../screens/detail_tabungan_screen.dart';
 import 'empty_state.dart';
-import 'tabungan_card.dart';
+import 'savings_card.dart';
 
 class TabunganListView extends StatelessWidget {
   final List<Tabungan> items;
