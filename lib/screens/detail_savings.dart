@@ -7,7 +7,7 @@ import '../models/savings_model.dart';
 import '../utils/format_rupiah.dart';
 import '../widgets/edit_nominal_dialog.dart';
 import '../widgets/add_nominal_dialog.dart';
-import 'edit_tabungan_screen.dart';
+import 'edit_savings.dart';
 import '../widgets/nominal_details.dart';
 import '../widgets/celebration_dialog.dart';
 import '../widgets/savings_image.dart';
