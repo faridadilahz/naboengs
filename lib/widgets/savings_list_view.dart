@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/savings_model.dart';
-import '../screens/detail_savings.dart';
+import '../screens/detail_savings1.dart';
 import 'empty_state.dart';
 import 'savings_card.dart';
 
