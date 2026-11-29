@@ -531,7 +531,7 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
               child: Text(
                 "Riwayat Nominal Tabungan",
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 18,
                   color: AppColors.textSecondary,
                 ),
