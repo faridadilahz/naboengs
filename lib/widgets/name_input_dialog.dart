@@ -49,9 +49,9 @@ class _InputNamaDialogState extends State<InputNamaDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isEnterMode = widget.isFirstTime || _isDefaultName;
     // Wajib ada teks jika pertama kali buka atau nama sebelumnya masih default
-    final bool isButtonEnabled =
-        !(widget.isFirstTime || _isDefaultName) || _hasText;
+    final bool isButtonEnabled = !isEnterMode || _hasText;
 
     return Dialog(
       backgroundColor: Colors.white,
@@ -64,14 +64,14 @@ class _InputNamaDialogState extends State<InputNamaDialog> {
               24,
               widget.isFirstTime ? 28 : 48,
               24,
-              widget.isFirstTime ? 16 : 24,
+              16,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  widget.isFirstTime
+                  isEnterMode
                       ? "Masukkan Nama Panggilan"
                       : "Ubah Nama Panggilan",
                   textAlign: TextAlign.center,
@@ -85,9 +85,9 @@ class _InputNamaDialogState extends State<InputNamaDialog> {
                 const SizedBox(height: 8),
 
                 Text(
-                  (widget.isFirstTime || _isDefaultName)
+                  isEnterMode
                       ? "Nama ini akan muncul saat kamu membuka aplikasi."
-                      : "Kosongkan jika ingin memakai nama yang sebelumnya.",
+                      : "Nama terbaru akan muncul pada saat kamu membuka aplikasi.",
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 16,
@@ -173,33 +173,31 @@ class _InputNamaDialogState extends State<InputNamaDialog> {
                   ),
                 ),
 
-                if (widget.isFirstTime) ...[
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 36,
-                    child: TextButton(
-                      onPressed: () {
-                        _namaController.clear();
-                        Navigator.pop(context, null);
-                      },
-                      style: TextButton.styleFrom(
-                        splashFactory: NoSplash.splashFactory,
-                        overlayColor: Colors.transparent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  height: 36,
+                  child: TextButton(
+                    onPressed: () {
+                      _namaController.clear();
+                      Navigator.pop(context, null);
+                    },
+                    style: TextButton.styleFrom(
+                      splashFactory: NoSplash.splashFactory,
+                      overlayColor: Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Text(
-                        "Lewati",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: AppColors.textMuted,
-                        ),
+                    ),
+                    child: Text(
+                      widget.isFirstTime ? "Lewati" : "Batal",
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: AppColors.textMuted,
                       ),
                     ),
                   ),
-                ],
+                ),
               ],
             ),
           ),
@@ -214,7 +212,7 @@ class _InputNamaDialogState extends State<InputNamaDialog> {
                   color: AppColors.textMuted,
                   size: 20,
                 ),
-                onPressed: () => Navigator.pop(context),
+                onPressed: () => Navigator.pop(context, null),
               ),
             ),
         ],
