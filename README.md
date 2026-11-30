@@ -43,33 +43,32 @@ Seluruh logika bisnis, penyimpanan, dan layanan notifikasi diisolasi di dalam di
 ```text
 lib/
 ├── models/
-│   └── tabungan_model.dart             # Model data & serialisasi JSON tabungan
+│   └── savings_model.dart                # Model data & serialisasi JSON tabungan
 ├── screens/
-│   ├── add_tabungan_screen.dart        # Form pembuatan target tabungan baru
-│   ├── detail_tabungan_screen.dart     # Halaman rincian & riwayat progres tabungan
-│   ├── edit_tabungan_screen.dart       # Form ubah informasi target tabungan
-│   └── home_screen.dart                # Layar utama, manajemen state, & alur izin
+│   ├── add_savings.dart                  # Form pembuatan tabungan baru
+│   ├── detail_savings.dart               # Halaman rincian & riwayat progres tabungan
+│   ├── edit_savings.dart                 # Form ubah informasi tabungan
+│   └── home.dart                         # Layar utama, manajemen state, & alur izin
 ├── services/
-│   ├── api_service.dart                # Layanan komunikasi data / API
-│   └── notification_service.dart       # Singleton layanan jadwal & izin notifikasi lokal
+│   └── notification_service.dart         # Layanan jadwal & izin notifikasi lokal
 ├── utils/
-│   ├── app_colors.dart                 # Konstanta palet warna aplikasi
-│   ├── format_rupiah.dart              # Helper pemformatan teks mata uang Rupiah
-│   └── rupiah_formatter.dart           # TextInputFormatter otomatis nominal Rupiah
+│   ├── app_colors.dart                   # Variabel palet warna aplikasi
+│   ├── format_rupiah.dart                # Helper pemformatan teks mata uang Rupiah
+│   └── rupiah_formatter.dart             # TextInputFormatter otomatis nominal Rupiah
 ├── widgets/
-│   ├── celebration_dialog.dart         # Dialog selebrasi confetti saat target tercapai
-│   ├── edit_nominal_dialog.dart        # Dialog ubah nominal saldo tabungan
-│   ├── empty_state.dart                # Tampilan ilustrasi saat daftar tabungan kosong
-│   ├── name_input_dialog.dart                 # Dialog input & edit nama pengguna
-│   ├── preview_nominal_dialog.dart     # Dialog pratinjau perubahan nominal
-│   ├── selector.dart                   # Komponen pemilih opsi umum
-│   ├── tab_bar.dart                    # Navigasi tab Dalam Proses & Tercapai
-│   ├── tabungan_card.dart              # Kartu ringkasan progres per item tabungan
-│   ├── tabungan_image.dart             # Komponen penampil gambar/foto tabungan
-│   ├── tabungan_list_view.dart         # Daftar gulir kartu tabungan
-│   ├── tambah_kurang_selector.dart     # Toggle mode tambah atau kurangi nominal
-│   └── tambah_nominal_dialog.dart      # Dialog input tambah/kurang saldo tabungan
-└── main.dart                           # Entry point & inisialisasi NotificationService
+│   ├── add_edit_tabungan_selector.dart   # Komponen pemilih tipe perencanaan tabungan pada form tambah/edit
+│   ├── add_nominal_dialog.dart           # Dialog input tambah/kurang saldo tabungan
+│   ├── celebration_dialog.dart           # Dialog selebrasi konfeti saat target tercapai
+│   ├── edit_nominal_dialog.dart          # Dialog ubah nominal saldo tabungan
+│   ├── empty_state.dart                  # Tampilan ilustrasi saat daftar tabungan kosong
+│   ├── home_tab_bar.dart                 # Navigasi tab Dalam Proses & Tercapai
+│   ├── name_input_dialog.dart            # Dialog input & edit nama pengguna
+│   ├── nominal_details.dart              # Dialog rincian/pratinjau riwayat nominal
+│   ├── plus_minus_selector.dart          # Toggle mode tambah atau kurangi nominal
+│   ├── savings_card.dart                 # Kartu ringkasan progres per item tabungan
+│   ├── savings_image.dart                # Komponen penampil gambar/foto tabungan
+│   └── savings_list_view.dart            # Daftar kartu tabungan berdasarkan aktivitas terbaru
+└── main.dart                             # Entry point
 ```
 
 ### Penyimpanan Data (`SharedPreferences`)
