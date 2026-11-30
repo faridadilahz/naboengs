@@ -123,7 +123,7 @@ flutter build apk --release --split-per-abi
 
 ## 6. Panduan Unduh & Instalasi Aplikasi (Pengguna Akhir)
 
-Aplikasi **Naboengs** didistribusikan melalui halaman web resmi (**naboengs-installation**) dengan langkah pemasangan yang berbeda sesuai sistem operasi perangkat:
+Aplikasi **Naboengs** didistribusikan melalui halaman web resmi ([**naboengs-installation**](https://naboengs-installation.vercel.app)) dengan langkah pemasangan yang berbeda sesuai sistem operasi perangkat:
 
 ### Perangkat Android (via File `.apk`)
 
@@ -140,7 +140,7 @@ Aplikasi **Naboengs** didistribusikan melalui halaman web resmi (**naboengs-inst
 Sistem operasi iOS tidak mendukung pemasangan berkas `.apk` secara langsung. Pengguna iPhone/iPad dapat memasang Naboengs melalui salah satu metode berikut:
 
 * **Metode 1 — Web App (*Add to Home Screen* via Safari):**
-  1. Buka tautan versi Web **Naboengs** menggunakan browser **Safari**.
+  1. Buka tautan versi Web [**Naboengs**](https://naboengs.vercel.app) menggunakan browser **Safari**.
   2. Ketuk ikon **Share** (kotak dengan panah ke atas) di bilah navigasi bawah.
   3. Gulir ke bawah dan pilih **Add to Home Screen** (*Tambah ke Layar Utama*).
   4. Ketuk **Add** (*Tambah*) di pojok kanan atas agar ikon Naboengs terpasang di layar utama.
