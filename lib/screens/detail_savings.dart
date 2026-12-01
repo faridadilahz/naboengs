@@ -653,7 +653,7 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
         onPressed: () => showTambahNominal(context),
         backgroundColor: AppColors.primary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        icon: const Icon(Ionicons.add, color: AppColors.onPrimary),
+        icon: const Icon(Ionicons.add, size: 18, color: AppColors.onPrimary),
         label: const Text(
           "TAMBAH NOMINAL",
           style: TextStyle(
