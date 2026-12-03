@@ -149,7 +149,7 @@ class _EditRiwayatDialogState extends State<EditRiwayatDialog> {
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "Isi nominal tabungannya dulu, ya!";
+                    return "Isi nominal tabungannya dulu, ya";
                   }
                   final clean = value.replaceAll(RegExp(r'[^0-9]'), '');
                   if (clean.isEmpty || int.parse(clean) <= 0) {
