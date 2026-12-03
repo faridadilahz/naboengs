@@ -1,6 +1,7 @@
+import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,9 +41,7 @@ class NotificationService {
     );
 
     if (!kIsWeb && await Permission.notification.isGranted) {
-      final prefs = await SharedPreferences.getInstance();
-      final savedName = prefs.getString('nama_pengguna') ?? '';
-      await scheduleDailyReminders(savedName);
+      await syncReminders();
     }
   }
 
@@ -57,9 +56,9 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(locationName));
   }
 
-  Future<PermissionStatus> requestPermissionAndSchedule(
-    String currentName,
-  ) async {
+  Future<PermissionStatus> requestPermissionAndSchedule([
+    String? currentName,
+  ]) async {
     if (kIsWeb) return PermissionStatus.denied;
 
     final status = await Permission.notification.request();
@@ -71,7 +70,7 @@ class NotificationService {
           >();
       await androidPlugin?.requestExactAlarmsPermission();
 
-      await scheduleDailyReminders(currentName);
+      await syncReminders();
     }
 
     return status;
@@ -135,41 +134,44 @@ class NotificationService {
     return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
   }
 
-  /// Dipanggil saat user berhasil TAMBAH NOMINAL di dalam tabungan
-  Future<void> onNominalTabunganDitambahkan(String rawName) async {
+  /// Pusat sinkronisasi jadwal notifikasi berdasarkan status tabungan & aktivitas hari ini
+  Future<void> syncReminders({bool adaAktivitasNabungHariIni = false}) async {
     if (kIsWeb) return;
 
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('tanggal_terakhir_nabung', _todayKey());
 
-    // Hilangkan notifikasi pengingat jam 13:00 & 19:00 hari ini
-    await flutterLocalNotificationsPlugin.cancel(id: 102);
-    await flutterLocalNotificationsPlugin.cancel(id: 103);
-
-    // Jadwalkan ulang mulai BESOK
-    if (await Permission.notification.isGranted) {
-      await scheduleDailyReminders(rawName, mulaiBesok: true);
+    // Catat tanggal hari ini jika ada aktivitas menambah/menaikkan nominal
+    if (adaAktivitasNabungHariIni) {
+      await prefs.setString('tanggal_terakhir_nabung', _todayKey());
     }
-  }
 
-  /// Menjadwalkan 2 pengingat harian: 13:00 Siang & 19:00 Malam
-  Future<void> scheduleDailyReminders(
-    String rawName, {
-    bool mulaiBesok = false,
-  }) async {
-    if (kIsWeb) return;
-    if (!await Permission.notification.isGranted) return;
-
-    final prefs = await SharedPreferences.getInstance();
-    final bool sudahNabungHariIni =
-        prefs.getString('tanggal_terakhir_nabung') == _todayKey();
-
-    // Bersihkan jadwal lama (termasuk ID 101 pagi jika masih tersisa)
+    // Selalu bersihkan jadwal lama terlebih dahulu
     await flutterLocalNotificationsPlugin.cancel(id: 101);
     await flutterLocalNotificationsPlugin.cancel(id: 102);
     await flutterLocalNotificationsPlugin.cancel(id: 103);
 
-    final bool paksaBesok = mulaiBesok || sudahNabungHariIni;
+    if (!await Permission.notification.isGranted) return;
+
+    // 1. Cek apakah masih ada minimal 1 tabungan yang belum tercapai (terkumpul < target)
+    final String? jsonString = prefs.getString('data_tabungan');
+    bool adaTabunganAktif = false;
+    if (jsonString != null) {
+      final List<dynamic> listTabungan = jsonDecode(jsonString);
+      adaTabunganAktif = listTabungan.any((item) {
+        final int terkumpul = (item['terkumpul'] ?? 0) as int;
+        final int target = (item['target'] ?? 0) as int;
+        return terkumpul < target;
+      });
+    }
+
+    // Jika semua tabungan sudah tercapai atau belum ada tabungan, matikan total
+    if (!adaTabunganAktif) return;
+
+    // 2. Cek apakah hari ini user sudah menabung
+    final bool sudahNabungHariIni =
+        prefs.getString('tanggal_terakhir_nabung') == _todayKey();
+
+    final String rawName = prefs.getString('nama_pengguna') ?? '';
     final String nama = rawName.trim().isEmpty ? 'Sobat' : rawName.trim();
     final random = Random();
 
@@ -208,24 +210,24 @@ class NotificationService {
     final pilihSiang = daftarSiang[random.nextInt(daftarSiang.length)];
     final pilihMalam = daftarMalam[random.nextInt(daftarMalam.length)];
 
-    // 1. Jam 13:00 Siang
+    // 1. Jam 13:00 Siang (geser ke besok jika hari ini sudah nabung)
     await _scheduleSingleDaily(
       id: 102,
       hour: 13,
       minute: 0,
       title: pilihSiang.$1,
       body: pilihSiang.$2,
-      paksaBesok: paksaBesok,
+      paksaBesok: sudahNabungHariIni,
     );
 
-    // 2. Jam 19:00 Malam
+    // 2. Jam 19:00 Malam (geser ke besok jika hari ini sudah nabung)
     await _scheduleSingleDaily(
       id: 103,
       hour: 19,
       minute: 0,
       title: pilihMalam.$1,
       body: pilihMalam.$2,
-      paksaBesok: paksaBesok,
+      paksaBesok: sudahNabungHariIni,
     );
   }
 

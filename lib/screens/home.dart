@@ -87,6 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
         tabunganList.remove(item);
       });
       await _saveDataTabungan();
+      await NotificationService().syncReminders();
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -101,11 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
         tabunganList.insert(0, item);
       });
       await _saveDataTabungan();
-
-      // Jika aksi bukan sekadar edit info tabungan dan saldo terisi, hilangkan pengingat hari ini
-      if (action != "edit" && item.terkumpul > 0) {
-        await NotificationService().onNominalTabunganDitambahkan(namaPengguna);
-      }
+      await NotificationService().syncReminders();
     }
   }
 
@@ -166,8 +163,8 @@ class _HomeScreenState extends State<HomeScreen> {
         namaPengguna = result;
       });
 
-      // Sinkronkan nama terbaru ke jadwal notifikasi 08:00, 13:00, & 19:00
-      await NotificationService().scheduleDailyReminders(result);
+      // Sinkronkan nama terbaru ke jadwal notifikasi 13:00 & 19:00
+      await NotificationService().syncReminders();
     }
   }
 
@@ -204,6 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
 
       await _saveDataTabungan();
+      await NotificationService().syncReminders();
 
       // Jalankan logika kelipatan 3 (jika izin dicuekin) & notif tabungan pertama
       await _tanganiNotifikasiSetelahTambahTabungan(result.nama);
@@ -224,7 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // 1. Jika izin masih dicuekin/belum diizinkan, minta lagi di ke-3, 6, 9, dst.
     if (!await Permission.notification.isGranted) {
       if (totalDibuat % 3 == 0) {
-        // Beri jeda 400ms agar transisi kembali ke HomeScreen selesai dulu
+        // Beri jeda 800ms agar transisi kembali ke HomeScreen selesai dulu
         await Future.delayed(const Duration(milliseconds: 800));
         if (!mounted) return;
 
@@ -345,7 +343,6 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ⚡ 2. BUNGKUS HEADER & TAB BAR DENGAN PADDING SENDIRI ⚡
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Column(
@@ -377,7 +374,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // ⚡ 3. PAGEVIEW SEKARANG MEMENUHI SELEBAR LAYAR (FULL BLEED) ⚡
           Expanded(
             child: PageView(
               controller: _pageController,

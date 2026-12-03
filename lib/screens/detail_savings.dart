@@ -116,7 +116,7 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
               ),
             ),
             TextButton(
-              onPressed: () {
+              onPressed: () async {
                 Navigator.pop(dialogContext);
                 Navigator.pop(context);
 
@@ -128,7 +128,8 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
                   widget.item.terkumpul = totalMurni < 0 ? 0 : totalMurni;
                 });
 
-                _saveToPrefs();
+                await _saveToPrefs();
+                await NotificationService().syncReminders();
               },
               child: const Text(
                 "Hapus",
@@ -227,22 +228,16 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
       });
 
       await _saveToPrefs();
-
-      // Batalkan pengingat hari ini (13:00 & 19:00) jika user MENAMBAH saldo
-      if (nominalFinal > 0) {
-        final prefs = await SharedPreferences.getInstance();
-        final namaUser = prefs.getString('nama_pengguna') ?? '';
-        await NotificationService().onNominalTabunganDitambahkan(namaUser);
-      }
+      await NotificationService().syncReminders(
+        adaAktivitasNabungHariIni: nominalFinal > 0,
+      );
 
       bool statusSekarang = widget.item.terkumpul >= widget.item.target;
-      if (!statusSebelumnya && statusSekarang) {
-        if (mounted) {
-          showDialog(
-            context: context,
-            builder: (context) => SelebrasiTercapaiDialog(item: widget.item),
-          );
-        }
+      if (!statusSebelumnya && statusSekarang && mounted) {
+        showDialog(
+          context: context,
+          builder: (context) => SelebrasiTercapaiDialog(item: widget.item),
+        );
       }
     }
   }
@@ -258,8 +253,11 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
     );
 
     if (result != null) {
+      int nominalLama = data['nominal'];
       int nominalFinal = result['nominal'];
       String catatan = result['catatan'];
+
+      bool statusSebelumnya = widget.item.terkumpul >= widget.item.target;
 
       setState(() {
         data['nominal'] = nominalFinal;
@@ -269,7 +267,18 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
         widget.item.terkumpul = totalMurni < 0 ? 0 : totalMurni;
       });
 
-      _saveToPrefs();
+      await _saveToPrefs();
+      await NotificationService().syncReminders(
+        adaAktivitasNabungHariIni: nominalFinal > nominalLama,
+      );
+
+      bool statusSekarang = widget.item.terkumpul >= widget.item.target;
+      if (!statusSebelumnya && statusSekarang && mounted) {
+        showDialog(
+          context: context,
+          builder: (context) => SelebrasiTercapaiDialog(item: widget.item),
+        );
+      }
     }
   }
 
@@ -334,6 +343,7 @@ class _DetailTabunganScreenState extends State<DetailTabunganScreen> {
                 });
 
                 await _saveToPrefs(oldNama: oldNama);
+                await NotificationService().syncReminders();
               }
             },
           ),
