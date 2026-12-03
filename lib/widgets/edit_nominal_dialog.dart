@@ -21,6 +21,7 @@ class EditRiwayatDialog extends StatefulWidget {
 }
 
 class _EditRiwayatDialogState extends State<EditRiwayatDialog> {
+  final _formKey = GlobalKey<FormState>();
   late TextEditingController nominalController;
   late TextEditingController catatanController;
   late bool isTambah;
@@ -80,6 +81,14 @@ class _EditRiwayatDialogState extends State<EditRiwayatDialog> {
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.danger, width: 1),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.danger, width: 1.5),
+      ),
     );
   }
 
@@ -89,214 +98,225 @@ class _EditRiwayatDialogState extends State<EditRiwayatDialog> {
       backgroundColor: Colors.white,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Center(
-              child: Text(
-                "Edit Nominal Tabungan",
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Center(
+                child: Text(
+                  "Edit Nominal Tabungan",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 20,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              TambahKurangSelector(
+                isTambah: isTambah,
+                onChanged: (value) => setState(() => isTambah = value),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                "Nominal Tabungan",
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
-                  fontSize: 20,
+                  fontSize: 16,
                   color: AppColors.textPrimary,
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            TambahKurangSelector(
-              isTambah: isTambah,
-              onChanged: (value) => setState(() => isTambah = value),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              "Nominal Tabungan",
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: 16,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 8),
+              const SizedBox(height: 8),
 
-            TextField(
-              controller: nominalController,
-              keyboardType: TextInputType.number,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                RupiahFormatter(),
-              ],
-              decoration: inputDecoration(
-                "Masukkan Nominal",
-                prefixIcon: const Icon(
-                  Ionicons.cash,
-                  color: AppColors.textSecondary,
-                  size: 20,
+              TextFormField(
+                controller: nominalController,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  RupiahFormatter(),
+                ],
+                decoration: inputDecoration(
+                  "Masukkan Nominal",
+                  prefixIcon: const Icon(
+                    Ionicons.cash,
+                    color: AppColors.textSecondary,
+                    size: 20,
+                  ),
                 ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return "Isi nominal tabungannya dulu, ya!";
+                  }
+                  final clean = value.replaceAll(RegExp(r'[^0-9]'), '');
+                  if (clean.isEmpty || int.parse(clean) <= 0) {
+                    return "Nominal harus lebih dari Rp0, ya.";
+                  }
+                  return null;
+                },
               ),
-            ),
 
-            const SizedBox(height: 12),
-            if (userNominals.isNotEmpty) ...[
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: userNominals.map((amount) {
-                    String formatted = formatRupiah(amount);
-                    bool isSelected = nominalController.text == formatted;
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: Material(
-                        color: isSelected
-                            ? AppColors.primary.withValues(alpha: 0.1)
-                            : AppColors.surfaceInput,
-                        borderRadius: BorderRadius.circular(12),
-                        child: InkWell(
+              const SizedBox(height: 12),
+              if (userNominals.isNotEmpty) ...[
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: userNominals.map((amount) {
+                      String formatted = formatRupiah(amount);
+                      bool isSelected = nominalController.text == formatted;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: Material(
+                          color: isSelected
+                              ? AppColors.primary.withValues(alpha: 0.1)
+                              : AppColors.surfaceInput,
                           borderRadius: BorderRadius.circular(12),
-                          splashColor: AppColors.primary.withValues(
-                            alpha: 0.15,
-                          ),
-                          highlightColor: AppColors.primary.withValues(
-                            alpha: 0.08,
-                          ),
-                          onTap: () {
-                            setState(() {
-                              if (isSelected) {
-                                nominalController.clear();
-                              } else {
-                                nominalController.text = formatted;
-                              }
-                            });
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 8,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            splashColor: AppColors.primary.withValues(
+                              alpha: 0.15,
                             ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: isSelected
-                                    ? AppColors.primary
-                                    : AppColors.grey,
-                                width: 1,
+                            highlightColor: AppColors.primary.withValues(
+                              alpha: 0.08,
+                            ),
+                            onTap: () {
+                              setState(() {
+                                if (isSelected) {
+                                  nominalController.clear();
+                                } else {
+                                  nominalController.text = formatted;
+                                }
+                              });
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 8,
                               ),
-                            ),
-                            child: Text(
-                              formatted,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: isSelected
-                                    ? FontWeight.w800
-                                    : FontWeight.w500,
-                                color: isSelected
-                                    ? AppColors.primary
-                                    : AppColors.textSecondary,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : AppColors.grey,
+                                  width: 1,
+                                ),
+                              ),
+                              child: Text(
+                                formatted,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w800
+                                      : FontWeight.w500,
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : AppColors.textSecondary,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
-              const SizedBox(height: 20),
-            ],
-            const Text(
-              "Catatan (Opsional)",
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: 16,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 8),
-
-            TextField(
-              controller: catatanController,
-              decoration: inputDecoration(
-                "Contoh: Uang jajan",
-                prefixIcon: const Icon(
-                  Ionicons.reader,
-                  color: AppColors.textSecondary,
-                  size: 20,
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.pop(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: AppColors.danger,
-                      minimumSize: const Size(double.infinity, 48),
-                      elevation: 0,
-                      shadowColor: Colors.transparent,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: const BorderSide(color: AppColors.danger),
-                      ),
-                    ),
-                    child: const Text(
-                      "BATAL",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.3,
-                      ),
-                    ),
+                      );
+                    }).toList(),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      if (nominalController.text.isNotEmpty) {
-                        String cleanNominal = nominalController.text.replaceAll(
-                          RegExp(r'[^0-9]'),
-                          '',
-                        );
-                        int nominalInput = int.parse(cleanNominal);
-                        int nominalFinal = isTambah
-                            ? nominalInput
-                            : -nominalInput;
-
-                        Navigator.pop(context, {
-                          "nominal": nominalFinal,
-                          "catatan": catatanController.text.trim(),
-                        });
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: AppColors.onPrimary,
-                      minimumSize: const Size(double.infinity, 48),
-                      elevation: 0,
-                      shadowColor: Colors.transparent,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text(
-                      "SIMPAN",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.3,
-                      ),
-                    ),
-                  ),
-                ),
+                const SizedBox(height: 20),
               ],
-            ),
-          ],
+              const Text(
+                "Catatan (Opsional)",
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 8),
+
+              TextFormField(
+                controller: catatanController,
+                decoration: inputDecoration(
+                  "Contoh: Uang jajan",
+                  prefixIcon: const Icon(
+                    Ionicons.reader,
+                    color: AppColors.textSecondary,
+                    size: 20,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.pop(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: AppColors.danger,
+                        minimumSize: const Size(double.infinity, 48),
+                        elevation: 0,
+                        shadowColor: Colors.transparent,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: const BorderSide(color: AppColors.danger),
+                        ),
+                      ),
+                      child: const Text(
+                        "BATAL",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          String cleanNominal = nominalController.text
+                              .replaceAll(RegExp(r'[^0-9]'), '');
+                          int nominalInput = int.parse(cleanNominal);
+                          int nominalFinal = isTambah
+                              ? nominalInput
+                              : -nominalInput;
+
+                          Navigator.pop(context, {
+                            "nominal": nominalFinal,
+                            "catatan": catatanController.text.trim(),
+                          });
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: AppColors.onPrimary,
+                        minimumSize: const Size(double.infinity, 48),
+                        elevation: 0,
+                        shadowColor: Colors.transparent,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: const Text(
+                        "SIMPAN",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
