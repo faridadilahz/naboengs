@@ -227,7 +227,7 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
                 },
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "Isi nama tabungannya dulu, ya.";
+                    return "Isi nama tabungannya dulu, ya";
                   }
                   return null;
                 },
@@ -261,7 +261,7 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
                 },
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "Isi nominal tabungannya dulu, ya.";
+                    return "Isi nominal tabungannya dulu, ya";
                   }
                   return null;
                 },
@@ -314,7 +314,7 @@ class _AddTabunganScreenState extends State<AddTabunganScreen> {
                 },
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "Isi rencana tabungannya dulu, ya.";
+                    return "Isi rencana tabungannya dulu, ya";
                   }
                   return null;
                 },
