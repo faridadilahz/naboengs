@@ -134,7 +134,16 @@ class NotificationService {
     return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
   }
 
-  /// Pusat sinkronisasi jadwal notifikasi berdasarkan status tabungan & aktivitas hari ini
+  /// Menghasilkan jam & menit acak antara 13:00 (780 menit) s.d 19:00 (1140 menit)
+  /// Disandarkan pada tanggal agar konsisten sepanjang hari tersebut.
+  Map<String, int> _getRandomTimeForDate(DateTime date) {
+    final seed = date.year * 10000 + date.month * 100 + date.day;
+    final random = Random(seed);
+    final int randomMinuteOfDay = 780 + random.nextInt(1140 - 780 + 1);
+    return {'hour': randomMinuteOfDay ~/ 60, 'minute': randomMinuteOfDay % 60};
+  }
+
+  /// Pusat sinkronisasi jadwal notifikasi 1 paket (diacak jam & pesannya)
   Future<void> syncReminders({bool adaAktivitasNabungHariIni = false}) async {
     if (kIsWeb) return;
 
@@ -145,8 +154,7 @@ class NotificationService {
       await prefs.setString('tanggal_terakhir_nabung', _todayKey());
     }
 
-    // Selalu bersihkan jadwal lama terlebih dahulu
-    await flutterLocalNotificationsPlugin.cancel(id: 101);
+    // Bersihkan semua jadwal notifikasi harian lama (ID 102 & 103)
     await flutterLocalNotificationsPlugin.cancel(id: 102);
     await flutterLocalNotificationsPlugin.cancel(id: 103);
 
@@ -173,77 +181,92 @@ class NotificationService {
 
     final String rawName = prefs.getString('nama_pengguna') ?? '';
     final String nama = rawName.trim().isEmpty ? 'Sobat' : rawName.trim();
-    final random = Random();
 
-    // Variasi Siang (13:00)
-    final daftarSiang = [
+    // 6 Variasi Pesan Gojekable & Friendly (Tanpa sapaan waktu generik)
+    final daftarPesan = [
       (
-        'Istirahat siang dulu ☕',
-        'Siang $nama! Udah nambahin nominal tabungan hari ini belum?',
+        'Sisihin receh dulu yuk! 💸',
+        'Hai $nama! Sisa kembalian hari ini mau disimpen buat targetmu? Yuk buka naboengs sebentar!',
       ),
       (
-        'Cek progres yuk 👀',
-        'Hai $nama, selagi masih siang, yuk isi tabunganmu walau dikit!',
+        'Nabung tipis-tipis, nanti jadi tebal-tebal! ✨',
+        'Nabung sedikit-sedikit, lama-lama bisa jadi bukit loh, $nama. Yuk tambah nominal tabunganmu hari ini!',
       ),
       (
-        'Tetap konsisten! 🔥',
-        'Siang $nama! Nabung sedikit demi sedikit, lama-lama jadi bukit!',
+        'Udah cek celengan belum? 🎯',
+        'Halo $nama! Luangin waktu sebentar yuk buat nyicil target tabungan.',
+      ),
+      (
+        'Lagi santai? Isi dengan menabung yuk ☕',
+        'Hai $nama, lagi santai nggak? Yuk sisihin rezeki hari ini ke naboengs sebelum kamu lupa.',
+      ),
+      (
+        'Jangan lupa amankan sisa uang jajan ya! 😎',
+        'Ada sisa jajan hari ini? Masukkan ke naboengs biar tabunganmu cepat tercapai, $nama.',
+      ),
+      (
+        'Udah isi tabungan hari ini belum? 🔔',
+        'Hai $nama, nabungnya jangan sampai kelewat ya!',
       ),
     ];
 
-    // Variasi Malam (19:00)
-    final daftarMalam = [
-      (
-        'Malam, $nama! 🌙',
-        'Ada sisa jajan atau kembalian hari ini? Masukin ke naboengs yuk.',
-      ),
-      (
-        'Tutup hari dengan bangga ✨',
-        'Hai $nama, satu langkah lagi hari ini buat targetmu. Yuk nabung!',
-      ),
-      (
-        'Sebelum rebahan... 🛏️',
-        'Malam $nama, yuk selesaikan hari ini dengan menabung.',
-      ),
-    ];
+    // Pilih pesan diacak berdasarkan hari ini agar stabil
+    final now = DateTime.now();
+    final messageSeed = now.year * 10000 + now.month * 100 + now.day;
+    final randomMessage = Random(messageSeed);
+    final pilihPesan = daftarPesan[randomMessage.nextInt(daftarPesan.length)];
 
-    final pilihSiang = daftarSiang[random.nextInt(daftarSiang.length)];
-    final pilihMalam = daftarMalam[random.nextInt(daftarMalam.length)];
+    // Tentukan target tanggal & waktu (13:00 - 19:00 diacak)
+    DateTime targetDate = now;
+    if (sudahNabungHariIni) {
+      targetDate = now.add(const Duration(days: 1));
+    }
 
-    // 1. Jam 13:00 Siang (geser ke besok jika hari ini sudah nabung)
-    await _scheduleSingleDaily(
-      id: 102,
-      hour: 13,
-      minute: 0,
-      title: pilihSiang.$1,
-      body: pilihSiang.$2,
-      paksaBesok: sudahNabungHariIni,
+    final timeData = _getRandomTimeForDate(targetDate);
+    tz.TZDateTime scheduledDate = tz.TZDateTime(
+      tz.local,
+      targetDate.year,
+      targetDate.month,
+      targetDate.day,
+      timeData['hour']!,
+      timeData['minute']!,
     );
 
-    // 2. Jam 19:00 Malam (geser ke besok jika hari ini sudah nabung)
-    await _scheduleSingleDaily(
-      id: 103,
-      hour: 19,
-      minute: 0,
-      title: pilihMalam.$1,
-      body: pilihMalam.$2,
-      paksaBesok: sudahNabungHariIni,
+    // Jika waktu acak hari ini sudah terlewat, geser ke besok
+    if (!sudahNabungHariIni &&
+        scheduledDate.isBefore(tz.TZDateTime.now(tz.local))) {
+      final besok = now.add(const Duration(days: 1));
+      final nextTimeData = _getRandomTimeForDate(besok);
+      scheduledDate = tz.TZDateTime(
+        tz.local,
+        besok.year,
+        besok.month,
+        besok.day,
+        nextTimeData['hour']!,
+        nextTimeData['minute']!,
+      );
+    }
+
+    // Jadwalkan 1 notifikasi tunggal paket harian
+    await _scheduleSingleUnified(
+      id: 102, // Menggunakan ID 102 sebagai kanal tunggal utama
+      title: pilihPesan.$1,
+      body: pilihPesan.$2,
+      scheduledDate: scheduledDate,
     );
   }
 
-  Future<void> _scheduleSingleDaily({
+  Future<void> _scheduleSingleUnified({
     required int id,
-    required int hour,
-    required int minute,
     required String title,
     required String body,
-    bool paksaBesok = false,
+    required tz.TZDateTime scheduledDate,
   }) async {
     final AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
-          'naboengs_daily_channel_v3',
+          'naboengs_daily_channel_v4',
           'Pengingat Harian Naboengs',
-          channelDescription: 'Pengingat menabung jam 1 siang dan 7 malam',
+          channelDescription: 'Pengingat menabung fleksibel harian',
           importance: Importance.max,
           priority: Priority.high,
           icon: '@drawable/naboengslogo',
@@ -273,44 +296,12 @@ class NotificationService {
       id: id,
       title: title,
       body: body,
-      scheduledDate: _nextInstanceOfTime(hour, minute, paksaBesok: paksaBesok),
+      scheduledDate: scheduledDate,
       notificationDetails: notificationDetails,
       androidScheduleMode: canExact
           ? AndroidScheduleMode.exactAllowWhileIdle
           : AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
-  }
-
-  tz.TZDateTime _nextInstanceOfTime(
-    int hour,
-    int minute, {
-    bool paksaBesok = false,
-  }) {
-    final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
-    tz.TZDateTime scheduledDate = tz.TZDateTime(
-      tz.local,
-      now.year,
-      now.month,
-      now.day,
-      hour,
-      minute,
-    );
-
-    if (paksaBesok) {
-      final tz.TZDateTime besok = now.add(const Duration(days: 1));
-      scheduledDate = tz.TZDateTime(
-        tz.local,
-        besok.year,
-        besok.month,
-        besok.day,
-        hour,
-        minute,
-      );
-    } else if (scheduledDate.isBefore(now)) {
-      scheduledDate = scheduledDate.add(const Duration(days: 1));
-    }
-
-    return scheduledDate;
   }
 }
